@@ -86,3 +86,7 @@ disallow_subclassing_any = false
 local_partial_types = true
 ignore_missing_imports = true
 mypy_path = "typings"
+
+[[tool.mypy.overrides]]
+module = ["engineio", "engineio.*"]
+follow_untyped_imports = true
