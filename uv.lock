@@ -1158,27 +1158,27 @@ wheels = [
 
 [[package]]
 name = "python-engineio"
-version = "4.13.2"
+version = "4.15.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "simple-websocket" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fa/6d/4384c2723adad93a3d6de4297e6d9c8b93be7f778a407f34f6ee0b2bea3e/python_engineio-4.13.2.tar.gz", hash = "sha256:a7732e99cfb7db6ed1aee31f18d7f73bbae086a92f31dee019bc646155d9684e", size = 79639, upload-time = "2026-05-21T21:45:07.578Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dd/91/b565807fa922620ed575b412bf978d032e4c5d79558b400fdbfe1008c95a/python_engineio-4.15.1.tar.gz", hash = "sha256:1a412e798a90c64fabe7b20798939ae6d4a03f34da8a33d5a21a25a8bbbc3612", size = 93104, upload-time = "2026-10-28T23:53:30.846Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/28/180bfc5c95e83d40cb2abce512684ccad44e4819ec899fc36cb404a19061/python_engineio-4.13.2-py3-none-any.whl", hash = "sha256:8c101cd170e400dc4e970cd523325cde22df8fc25140953f379327055d701a6b", size = 59993, upload-time = "2026-05-21T21:45:06.162Z" },
+    { url = "https://files.pythonhosted.org/packages/38/5c/552f1dce2443dc33ce6b2ee7f67599ba5c83ef5582e2235a9878ac239049/python_engineio-4.15.1-py3-none-any.whl", hash = "sha256:745cb3c07701c719a2906439a00b67e44ef042904036568530a2c3a8cf18c89a", size = 60775, upload-time = "2026-10-28T23:53:29.304Z" },
 ]
 
 [[package]]
 name = "python-socketio"
-version = "5.17.0"
+version = "5.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bidict" },
     { name = "python-engineio" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/04/8647675c93b5e74a3daa41a2a03930bac0cbdcfcf307900f0441ae6550ba/python_socketio-5.17.0.tar.gz", hash = "sha256:c3bbfc4937dcfea7c4d1b182afa94d4a30335d153987e8f2078b344beacf95a0", size = 134574, upload-time = "2026-09-14T22:51:02.968Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/b9/4ab083267c1f8ece9a9e019808412af7c7a03321411a1263cd863321baa2/python_socketio-5.18.1.tar.gz", hash = "sha256:07ab0e7c94a52833a67af1dc05958ad6fb0de69adc87de9198a61b22588c40d4", size = 132106, upload-time = "2026-11-03T12:19:20.723Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/be/44b558c944bc16618483967ecd3424c578705aa33ceee7df8c1e4ab43ea0/python_socketio-5.17.0-py3-none-any.whl", hash = "sha256:b5826fd2f8aa02e11347816349b74ac6b53e8a4f4e4b1cf1388e1aff19b7f3f4", size = 82548, upload-time = "2026-09-14T22:51:01.405Z" },
+    { url = "https://files.pythonhosted.org/packages/79/e2/cdc630aef7da00698af4ed061ff873297f806cc049cc5c67bf89077cb7e4/python_socketio-5.18.1-py3-none-any.whl", hash = "sha256:e768c473842be811f6dd24bd0a49cd0d4a0c994182e3eba23cc9d1489c7a697e", size = 83022, upload-time = "2026-11-03T12:19:19.136Z" },
 ]
 
 [package.optional-dependencies]
@@ -1258,7 +1258,7 @@ test = [
 requires-dist = [
     { name = "mypy", marker = "extra == 'mypy'", specifier = ">=2.4.1" },
     { name = "mypy", marker = "extra == 'mypy-strict'", specifier = "==2.4.1" },
-    { name = "python-socketio", specifier = "==5.17.0" },
+    { name = "python-socketio", specifier = "==5.18.1" },
     { name = "python-socketio-stubs", extras = ["mypy"], marker = "extra == 'mypy-strict'" },
     { name = "typing-extensions", specifier = ">=4.4.0" },
 ]
@@ -1274,7 +1274,7 @@ dev = [
     { name = "msgpack-types", specifier = ">=0.8.0" },
     { name = "poethepoet", specifier = ">=0.49.0" },
     { name = "pyrefly", specifier = "==1.5.1" },
-    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.17.0" },
+    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.18.1" },
     { name = "python-socketio-stubs", extras = ["mypy-strict"] },
     { name = "redis", specifier = ">=8.1.0" },
     { name = "ruff", specifier = "==0.17.6" },
@@ -1289,7 +1289,7 @@ python-socketio-dependencies = [
     { name = "kafka-python", specifier = ">=3.0.11" },
     { name = "kombu", specifier = ">=5.6.2" },
     { name = "msgpack-types", specifier = ">=0.8.0" },
-    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.17.0" },
+    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.18.1" },
     { name = "redis", specifier = ">=8.1.0" },
     { name = "sanic", specifier = ">=25.12.1" },
     { name = "tornado", specifier = ">=6.5.10" },
@@ -1303,7 +1303,7 @@ test = [
     { name = "kombu", specifier = ">=5.6.2" },
     { name = "msgpack-types", specifier = ">=0.8.0" },
     { name = "pytest", specifier = ">=9.1.1" },
-    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.17.0" },
+    { name = "python-socketio", extras = ["client", "asyncio-client"], specifier = ">=5.18.1" },
     { name = "redis", specifier = ">=8.1.0" },
     { name = "sanic", specifier = ">=25.12.1" },
     { name = "tornado", specifier = ">=6.5.10" },
