@@ -12,5 +12,5 @@
     "mypy-type-checker.preferDaemon": true,
     "mypy-type-checker.reportingScope": "workspace",
     "chat.useAgentSkills": true,
-    "pyrefly.lspPath": ".venv/bin/pyrefly",
+    "pyrefly.pyreflyExecutable": "from-environment",
 }
