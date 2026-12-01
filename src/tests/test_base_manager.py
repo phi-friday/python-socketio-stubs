@@ -8,6 +8,7 @@ import logging
 from typing import assert_type
 
 import socketio.base_manager as mod
+from socketio import Server
 
 
 class TestDefaultLogger:
@@ -49,9 +50,37 @@ class TestBaseManager:
         assert hasattr(mod.BaseManager, "get_participants")
         assert callable(mod.BaseManager.get_participants)
 
+    def test_pre_connect_signature(self) -> None:
+        sig = inspect.signature(mod.BaseManager.pre_connect)
+        assert list(sig.parameters) == ["self", "eio_sid", "namespace"]
+
+    def test_pre_connect_return_type(self) -> None:
+        manager = Server(async_mode="threading").manager
+        sid = manager.pre_connect(eio_sid="engineio-sid", namespace="/")
+        assert_type(sid, str | None)
+        assert isinstance(sid, str)
+
     def test_connect_method(self) -> None:
         assert hasattr(mod.BaseManager, "connect")
         assert callable(mod.BaseManager.connect)
+        sig = inspect.signature(mod.BaseManager.connect)
+        assert list(sig.parameters) == ["self", "sid", "namespace"]
+
+    def test_connect_return_type(self) -> None:
+        manager = Server(async_mode="threading").manager
+        sid = manager.connect(sid="engineio-sid", namespace="/")
+        assert_type(sid, str | None)
+        assert isinstance(sid, str)
+
+    def test_is_pre_connected_signature(self) -> None:
+        sig = inspect.signature(mod.BaseManager.is_pre_connected)
+        assert list(sig.parameters) == ["self", "sid", "namespace"]
+
+    def test_is_pre_connected_return_type(self) -> None:
+        manager = mod.BaseManager()
+        result = manager.is_pre_connected("sid", "/")
+        assert_type(result, bool)
+        assert isinstance(result, bool)
 
     def test_is_connected_method(self) -> None:
         assert hasattr(mod.BaseManager, "is_connected")
@@ -96,6 +125,12 @@ class TestBaseManager:
     def test_get_logger_method(self) -> None:
         assert hasattr(mod.BaseManager, "_get_logger")
         assert callable(mod.BaseManager._get_logger)  # noqa: SLF001
+
+    def test_pending_connect_attribute(self) -> None:
+        manager = mod.BaseManager()
+        assert hasattr(manager, "pending_connect")
+        assert_type(manager.pending_connect, dict[str, list[str]])
+        assert isinstance(manager.pending_connect, dict)
 
     def test_json_attribute(self) -> None:
         """Test json attribute exists and is a module."""

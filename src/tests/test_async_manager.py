@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import inspect
+from collections.abc import Coroutine
+from typing import Any, assert_type
 
 import socketio.async_manager as mod
 import socketio.base_manager as base_mod
+from socketio import AsyncServer
 
 
 class TestAsyncManager:
@@ -34,9 +38,28 @@ class TestAsyncManager:
         assert "callback" in params
         assert "to" in params
 
+    def test_pre_connect_signature(self) -> None:
+        assert inspect.iscoroutinefunction(mod.AsyncManager.pre_connect)
+        sig = inspect.signature(mod.AsyncManager.pre_connect)
+        assert list(sig.parameters) == ["self", "eio_sid", "namespace"]
+
+    def test_pre_connect_return_type(self) -> None:
+        manager = AsyncServer(async_mode="asgi").manager
+        sid = asyncio.run(manager.pre_connect(eio_sid="engineio-sid", namespace="/"))
+        assert_type(sid, str | None)
+        assert isinstance(sid, str)
+
     def test_connect_method(self) -> None:
         assert hasattr(mod.AsyncManager, "connect")
-        assert callable(mod.AsyncManager.connect)
+        assert inspect.iscoroutinefunction(mod.AsyncManager.connect)
+        sig = inspect.signature(mod.AsyncManager.connect)
+        assert list(sig.parameters) == ["self", "sid", "namespace"]
+
+    def test_connect_return_type(self) -> None:
+        manager = AsyncServer(async_mode="asgi").manager
+        sid = asyncio.run(manager.connect(sid="engineio-sid", namespace="/"))
+        assert_type(sid, str | Coroutine[Any, Any, str | None])
+        assert isinstance(sid, str)
 
     def test_disconnect_method(self) -> None:
         assert hasattr(mod.AsyncManager, "disconnect")
