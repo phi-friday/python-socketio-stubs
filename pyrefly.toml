@@ -13,12 +13,15 @@ strict-callable-subtyping = true
 
 [errors]
 unused-ignore = "error"
-unused-type-ignore = "ignore"
+unused-type-ignore = "error"
 deprecated = "warn"
 untyped-import = "ignore"
 unresolvable-dunder-all = "warn"
 variance-mismatch = "warn"
 implicit-any-lambda = "ignore"
+unreachable = "error"
+invalid-format-spec = "error"
+unknown-base-class = "error"
 
 # stub only
 missing-source = "ignore"
