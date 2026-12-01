@@ -22,7 +22,10 @@ class AsyncManager(BaseManager):
     # pyrefly: ignore [bad-override]
     async def connect(
         self, sid: str, namespace: str
-    ) -> str | Coroutine[Any, Any, str | None]: ...
+    ) -> (
+        # see more: https://github.com/miguelgrinberg/python-socketio/discussions/1600
+        str | Coroutine[Any, Any, str | None]
+    ): ...
     async def disconnect(self, sid: str, namespace: str, **kwargs: Any) -> None: ...
     async def enter_room(
         self, sid: str, namespace: str, room: str, eio_sid: str | None = None
