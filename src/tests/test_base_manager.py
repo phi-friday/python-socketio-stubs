@@ -102,6 +102,16 @@ class TestBaseManager:
         assert hasattr(mod.BaseManager, "pre_disconnect")
         assert callable(mod.BaseManager.pre_disconnect)
 
+    def test_is_pre_disconnected_signature(self) -> None:
+        sig = inspect.signature(mod.BaseManager.is_pre_disconnected)
+        assert list(sig.parameters) == ["self", "sid", "namespace"]
+
+    def test_is_pre_disconnected_return_type(self) -> None:
+        manager = mod.BaseManager()
+        result = manager.is_pre_disconnected(sid="sid", namespace="/")
+        assert_type(result, bool)
+        assert isinstance(result, bool)
+
     def test_basic_disconnect_method(self) -> None:
         assert hasattr(mod.BaseManager, "basic_disconnect")
         assert callable(mod.BaseManager.basic_disconnect)

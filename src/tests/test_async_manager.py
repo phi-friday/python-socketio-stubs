@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import inspect
-from collections.abc import Coroutine
-from typing import Any, assert_type
+from typing import assert_type
 
 import socketio.async_manager as mod
 import socketio.base_manager as base_mod
@@ -58,7 +57,7 @@ class TestAsyncManager:
     def test_connect_return_type(self) -> None:
         manager = AsyncServer(async_mode="asgi").manager
         sid = asyncio.run(manager.connect(sid="engineio-sid", namespace="/"))
-        assert_type(sid, str | Coroutine[Any, Any, str | None])
+        assert_type(sid, str | None)
         assert isinstance(sid, str)
 
     def test_disconnect_method(self) -> None:
