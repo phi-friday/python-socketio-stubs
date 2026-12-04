@@ -3,7 +3,7 @@ name = "python-socketio-stubs"
 version = "0.0.0"
 description = "python-socketio stubs"
 authors = [{ name = "phi", email = "phi.friday@gmail.com" }]
-dependencies = ["python-socketio==5.18.1", "typing-extensions>=4.4.0"]
+dependencies = ["python-socketio==5.19.0", "typing-extensions>=4.4.0"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -28,7 +28,7 @@ mypy-strict = ["mypy==2.4.1", "python-socketio-stubs[mypy]"]
 
 [dependency-groups]
 python-socketio-dependencies = [
-    "python-socketio[client,asyncio_client]>=5.18.1",
+    "python-socketio[client,asyncio_client]>=5.19.0",
     "msgpack-types>=0.8.0",
     "eventlet>=0.41.2",
     "tornado>=6.5.10",
@@ -46,7 +46,7 @@ dev = [
     "ruff==0.17.6",
     "poethepoet>=0.49.0",
     "python-socketio-stubs[mypy-strict]",
-    "pyrefly==1.5.1",
+    "pyrefly==1.5.2",
 ]
 
 [tool.uv]
