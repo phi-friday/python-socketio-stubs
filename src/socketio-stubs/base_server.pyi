@@ -52,6 +52,8 @@ class BaseServer(Generic[_IsAsyncio, _T_co]):
         json: JsonModule | None = ...,
         async_handlers: bool = ...,
         always_connect: bool = ...,
+        allow_binary_packets: bool | None = ...,
+        max_binary_attachment_count: int | None = ...,
         namespaces: list[str] | None = ...,
         **kwargs: Any,
     ) -> None: ...

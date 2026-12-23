@@ -1,7 +1,7 @@
 import logging
 from typing import Any
 
-import kombu
+from kombu.connection import Connection
 
 from socketio._types import JsonModule
 from socketio.pubsub_manager import PubSubManager
@@ -13,7 +13,7 @@ class KombuManager(PubSubManager):
     exchange_options: dict[str, Any]
     queue_options: dict[str, Any]
     producer_options: dict[str, Any]
-    publisher_connection: kombu.Connection
+    publisher_connection: Connection
     def __init__(
         self,
         url: str = ...,

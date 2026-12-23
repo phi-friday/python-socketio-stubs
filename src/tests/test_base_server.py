@@ -36,14 +36,19 @@ class TestBaseServer:
     def test_init_signature(self) -> None:
         sig = inspect.signature(mod.BaseServer.__init__)
         params = list(sig.parameters.keys())
-        assert "self" in params
-        assert "client_manager" in params
-        assert "logger" in params
-        assert "serializer" in params
-        assert "json" in params
-        assert "async_handlers" in params
-        assert "always_connect" in params
-        assert "namespaces" in params
+        assert params == [
+            "self",
+            "client_manager",
+            "logger",
+            "serializer",
+            "json",
+            "async_handlers",
+            "always_connect",
+            "allow_binary_packets",
+            "max_binary_attachment_count",
+            "namespaces",
+            "kwargs",
+        ]
 
     def test_is_asyncio_based_method(self) -> None:
         assert hasattr(mod.BaseServer, "is_asyncio_based")

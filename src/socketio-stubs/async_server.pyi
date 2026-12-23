@@ -42,6 +42,8 @@ class AsyncServer(BaseServer[Literal[True], engineio.AsyncServer], Generic[_A]):
         async_handlers: bool = ...,
         namespaces: list[str] | None = ...,
         *,
+        allow_binary_packets: bool | None = ...,
+        max_binary_attachment_count: int | None = ...,
         async_mode: _A = ...,
         ping_interval: int = ...,
         ping_timeout: int = ...,

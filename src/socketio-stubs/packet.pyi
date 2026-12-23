@@ -1,5 +1,5 @@
 from collections.abc import Buffer
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 from socketio._types import DataType, JsonModule
 
@@ -25,6 +25,8 @@ packet_names: list[
 class Packet:
     uses_binary_events: bool
     json: JsonModule
+    allow_binary_packets: ClassVar[bool]
+    max_binary_attachment_count: ClassVar[int]
     packet_type: Literal[0, 1, 2, 3, 4, 5, 6]
     data: list[DataType] | None
     namespace: str | None

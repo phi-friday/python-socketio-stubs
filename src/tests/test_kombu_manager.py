@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import inspect
+from typing import assert_type
+
+from kombu.connection import Connection
 
 import socketio.kombu_manager as mod
 import socketio.pubsub_manager as pubsub_mod
@@ -36,6 +39,12 @@ class TestKombuManager:
 
     def test_name_attribute(self) -> None:
         assert hasattr(mod.KombuManager, "name")
+
+    def test_publisher_connection_attribute(self) -> None:
+        manager = mod.KombuManager(url="memory://")
+        assert hasattr(manager, "publisher_connection")
+        assert_type(manager.publisher_connection, Connection)
+        assert isinstance(manager.publisher_connection, Connection)
 
     def test_url_in_init(self) -> None:
         sig = inspect.signature(mod.KombuManager.__init__)

@@ -96,6 +96,15 @@ class TestPacket:
         assert_type(packet.uses_binary_events, bool)
         assert isinstance(packet.uses_binary_events, bool)
 
+    def test_binary_packet_options(self) -> None:
+        assert hasattr(mod.Packet, "allow_binary_packets")
+        assert_type(mod.Packet.allow_binary_packets, bool)
+        assert isinstance(mod.Packet.allow_binary_packets, bool)
+
+        assert hasattr(mod.Packet, "max_binary_attachment_count")
+        assert_type(mod.Packet.max_binary_attachment_count, int)
+        assert isinstance(mod.Packet.max_binary_attachment_count, int)
+
     def test_packet_type_attribute(self) -> None:
         packet = mod.Packet(packet_type=mod.EVENT)
         assert hasattr(packet, "packet_type")
