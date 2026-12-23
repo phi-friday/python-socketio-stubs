@@ -3,7 +3,7 @@ name = "python-socketio-stubs"
 version = "0.0.0"
 description = "python-socketio stubs"
 authors = [{ name = "phi", email = "phi.friday@gmail.com" }]
-dependencies = ["python-socketio==5.19.0", "typing-extensions>=4.4.0"]
+dependencies = ["python-socketio==5.20.0", "typing-extensions>=4.4.0"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -23,12 +23,12 @@ classifiers = [
 Repository = "https://github.com/phi-friday/python-socketio-stubs"
 
 [project.optional-dependencies]
-mypy = ["mypy>=2.4.1"]
-mypy-strict = ["mypy==2.4.1", "python-socketio-stubs[mypy]"]
+mypy = ["mypy>=2.5.0"]
+mypy-strict = ["mypy==2.5.0", "python-socketio-stubs[mypy]"]
 
 [dependency-groups]
 python-socketio-dependencies = [
-    "python-socketio[client,asyncio_client]>=5.19.0",
+    "python-socketio[client,asyncio_client]>=5.20.0",
     "msgpack-types>=0.8.0",
     "eventlet>=0.41.2",
     "tornado>=6.5.10",
@@ -40,13 +40,13 @@ python-socketio-dependencies = [
     "redis>=8.1.0",
     "valkey>=6.1.1",
 ]
-test = [{ include-group = "python-socketio-dependencies" }, "pytest>=9.1.1"]
+test = [{ include-group = "python-socketio-dependencies" }, "pytest>=9.2.0"]
 dev = [
     { include-group = "python-socketio-dependencies" },
-    "ruff==0.17.6",
+    "ruff==0.17.8",
     "poethepoet>=0.49.0",
     "python-socketio-stubs[mypy-strict]",
-    "pyrefly==1.5.2",
+    "pyrefly==1.5.3",
 ]
 
 [tool.uv]
